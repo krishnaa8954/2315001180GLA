@@ -1,70 +1,47 @@
-const notifications = [
-    {
-        title: 'Lab report ready',
-        message: 'Your latest medical test report is available for review.',
-        label: 'New'
-    },
-    {
-        title: 'Appointment reminder',
-        message: 'You have an appointment tomorrow at 10:00 AM.',
-        label: 'Reminder'
-    },
-    {
-        title: 'Insurance update needed',
-        message: 'Please update your insurance details before your next visit.',
-        label: 'Action'
+function App() {
+    const [notifications, setNotifications] = React.useState([
+        { title: 'Lab report ready', message: 'Your latest medical test report is available for review.', label: 'New' },
+        { title: 'Appointment reminder', message: 'You have an appointment tomorrow at 10:00 AM.', label: 'Reminder' },
+        { title: 'Insurance update needed', message: 'Please update your insurance details before your next visit.', label: 'Action' }
+    ]);
+
+    function addNotification() {
+        const newNotification = {
+            title: 'New health alert',
+            message: 'You have a new health message waiting in your account.',
+            label: 'Alert'
+        };
+        setNotifications([...notifications, newNotification]);
     }
-];
 
-const listElement = document.getElementById('notificationList');
-const refreshButton = document.getElementById('refreshButton');
+    return (
+        <main className="page">
+            <header className="hero">
+                <h1>Medical Notification App</h1>
+                <p>This is a simple React app for beginners.</p>
+            </header>
 
-function createNotificationItem(notification) {
-    const item = document.createElement('li');
-    item.className = 'notification-card';
+            <section className="notifications">
+                <div className="section-header">
+                    <h2>Latest notifications</h2>
+                    <button onClick={addNotification}>Add notification</button>
+                </div>
 
-    const content = document.createElement('div');
-    const title = document.createElement('strong');
-    title.textContent = notification.title;
-    const message = document.createElement('p');
-    message.textContent = notification.message;
-
-    content.appendChild(title);
-    content.appendChild(message);
-
-    const badge = document.createElement('span');
-    badge.className = 'badge';
-    badge.textContent = notification.label;
-
-    item.appendChild(content);
-    item.appendChild(badge);
-
-    return item;
+                <ul className="notification-list">
+                    {notifications.map((notification, index) => (
+                        <li key={index} className="notification-card">
+                            <div>
+                                <strong>{notification.title}</strong>
+                                <p>{notification.message}</p>
+                            </div>
+                            <span className="badge">{notification.label}</span>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        </main>
+    );
 }
 
-function renderNotifications() {
-    listElement.innerHTML = '';
-
-    for (let i = 0; i < notifications.length; i += 1) {
-        const notification = notifications[i];
-        const item = createNotificationItem(notification);
-        listElement.appendChild(item);
-    }
-}
-
-function addNewNotification() {
-    notifications.push({
-        title: 'New health alert',
-        message: 'You have a new health message waiting in your account.',
-        label: 'Alert'
-    });
-}
-
-function refreshNotifications() {
-    addNewNotification();
-    renderNotifications();
-}
-
-refreshButton.addEventListener('click', refreshNotifications);
-
-renderNotifications();
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);

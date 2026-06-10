@@ -9,22 +9,12 @@
 </head>
 
 <body>
-    <main class="page">
-        <header class="hero">
-            <h1>Medical Notification App</h1>
-            <p>This is a beginner-friendly notification page using plain HTML, CSS, and JavaScript.</p>
-        </header>
+    <div id="root"></div>
 
-        <section class="notifications">
-            <div class="section-header">
-                <h2>Latest notifications</h2>
-                <button id="refreshButton">Refresh</button>
-            </div>
-            <ul id="notificationList" class="notification-list"></ul>
-        </section>
-    </main>
-
-    <script src="script.js"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel" src="script.js"></script>
 </body>
 
 </html>
